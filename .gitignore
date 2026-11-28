@@ -3,7 +3,7 @@
 # Temp stuff
 temp/
 
-# Local environment (`.env.example` is versioned)
+# Local settings
 .env
 
 # Python compiled files

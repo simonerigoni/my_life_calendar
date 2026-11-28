@@ -13,31 +13,21 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 import os
 from pathlib import Path
 
-from .config import env_bool, env_list, env_secret_key, load_env_file
+from . import config
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 # BASE_DIR is the project root (the folder that contains manage.py).
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load `.env` from the project root, if present. Missing file is fine.
-# Process environment wins over `.env` (override=False).
-load_env_file(BASE_DIR / ".env")
-
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.0/howto/deployment/checklist/
 
-# Local defaults keep `runserver` working with no env setup.
-# DEBUG defaults to True. SECRET_KEY may fall back to a clearly insecure
-# dev-only value only when DEBUG is on; production (DEBUG=False) must set
-# DJANGO_SECRET_KEY. ALLOWED_HOSTS is a comma-separated list (empty is fine
-# in DEBUG, because Django then allows localhost).
-DEBUG = env_bool("DJANGO_DEBUG", default=True)
-SECRET_KEY = env_secret_key(debug=DEBUG)
-ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", default=[])
-# Name of this deployment (local, production, ...). Defaults to local.
-# Independent of DEBUG; it is not used to change other settings.
-ENV = os.environ.get("ENV", "local")
+# Secret values and DEBUG come from config (environment / optional .env).
+DEBUG = config.DEBUG
+SECRET_KEY = config.SECRET_KEY
+ALLOWED_HOSTS = config.ALLOWED_HOSTS
+ENV = config.ENV
 
 
 # Application definition
