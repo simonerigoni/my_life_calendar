@@ -13,6 +13,8 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 import os
 from pathlib import Path
 
+from .env import env_bool, env_list, env_secret_key
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -20,13 +22,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.0/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-t^q=rfgtw5l6jt$ifh4!0+zt(4%+zgfga(t#2_8uylvkxbpt2n"
-
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = []
+# Local defaults keep `runserver` working with no env setup.
+# DEBUG defaults to True. SECRET_KEY may fall back to a clearly insecure
+# dev-only value only when DEBUG is on; production (DEBUG=False) must set
+# DJANGO_SECRET_KEY. ALLOWED_HOSTS is a comma-separated list (empty is fine
+# in DEBUG, because Django then allows localhost).
+DEBUG = env_bool("DJANGO_DEBUG", default=True)
+SECRET_KEY = env_secret_key(debug=DEBUG)
+ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", default=[])
 
 
 # Application definition

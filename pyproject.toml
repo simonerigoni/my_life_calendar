@@ -40,7 +40,7 @@ venvPath = "."
 venv = ".venv"
 
 [tool.pytest.ini_options]
-testpaths = ["hello_world_app", "home_app", "my_life_calendar_app"]
+testpaths = ["hello_world_app", "home_app", "my_life_calendar_app", "tests"]
 python_files = ["tests.py", "test_*.py"]
 addopts = "--ds=my_life_calendar_project.settings"
 

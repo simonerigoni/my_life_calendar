@@ -23,6 +23,12 @@ Have a look at the `data` folder and its [DATA.md](data/DATA.md) file.
 
 To set up a local environment and install all dependencies, run `uv sync` from the project folder.
 
+Local development works with no extra setup: `DEBUG` defaults to `True`, and a clearly insecure development secret is used only in that case. For anything other than local use, set:
+
+- `DJANGO_DEBUG` — `true` or `false` (default: `true`)
+- `DJANGO_SECRET_KEY` — required when `DJANGO_DEBUG` is `false`
+- `DJANGO_ALLOWED_HOSTS` — comma-separated hostnames (default: empty; fine for local `DEBUG`)
+
 Then run the checks with:
 
 ```bash
