@@ -1,14 +1,17 @@
 """Read Django settings from the process environment.
 
-Plain os.environ is enough; there is no .env file loader.
+A project-root `.env` may be loaded first (see `load_env_file`); values
+already set in the process environment take precedence.
 """
 
 from __future__ import annotations
 
 import os
 from collections.abc import Mapping
+from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 # Used only when DEBUG is True and DJANGO_SECRET_KEY is unset, so local
 # `runserver` works with zero setup. Never used when DEBUG is False.
@@ -20,6 +23,16 @@ _FALSE_VALUES = {"0", "false", "no", "off"}
 
 def _environ(environ: Mapping[str, str] | None) -> Mapping[str, str]:
     return os.environ if environ is None else environ
+
+
+def load_env_file(path: Path) -> None:
+    """Load a `.env` file if it exists.
+
+    Existing process environment variables are left unchanged
+    (`override=False`), so CI and production can still inject secrets.
+    A missing file is ignored.
+    """
+    load_dotenv(path, override=False)
 
 
 def env_bool(name: str, default: bool, environ: Mapping[str, str] | None = None) -> bool:

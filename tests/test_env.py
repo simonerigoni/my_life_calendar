@@ -1,7 +1,9 @@
+import os
+
 import pytest
 from django.core.exceptions import ImproperlyConfigured
 
-from my_life_calendar_project.env import env_bool, env_list, env_secret_key
+from my_life_calendar_project.env import env_bool, env_list, env_secret_key, load_env_file
 
 
 def test_env_bool_uses_default_when_unset():
@@ -60,3 +62,23 @@ def test_env_secret_key_required_when_debug_is_off():
         env_secret_key(debug=False, environ={})
     with pytest.raises(ImproperlyConfigured, match="DJANGO_SECRET_KEY"):
         env_secret_key(debug=False, environ={"DJANGO_SECRET_KEY": "  "})
+
+
+def test_load_env_file_fills_missing_vars(tmp_path, monkeypatch):
+    monkeypatch.delenv("DJANGO_ALLOWED_HOSTS", raising=False)
+    env_file = tmp_path / ".env"
+    env_file.write_text("DJANGO_ALLOWED_HOSTS=from-file.example\n")
+    load_env_file(env_file)
+    assert os.environ["DJANGO_ALLOWED_HOSTS"] == "from-file.example"
+
+
+def test_load_env_file_does_not_override_existing_vars(tmp_path, monkeypatch):
+    monkeypatch.setenv("DJANGO_DEBUG", "false")
+    env_file = tmp_path / ".env"
+    env_file.write_text("DJANGO_DEBUG=true\n")
+    load_env_file(env_file)
+    assert os.environ["DJANGO_DEBUG"] == "false"
+
+
+def test_load_env_file_missing_is_ok(tmp_path):
+    load_env_file(tmp_path / ".env")

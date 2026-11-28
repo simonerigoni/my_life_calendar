@@ -13,10 +13,15 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 import os
 from pathlib import Path
 
-from .env import env_bool, env_list, env_secret_key
+from .env import env_bool, env_list, env_secret_key, load_env_file
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
+# BASE_DIR is the project root (the folder that contains manage.py).
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load `.env` from the project root, if present. Missing file is fine.
+# Process environment wins over `.env` (override=False).
+load_env_file(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production

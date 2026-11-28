@@ -3,6 +3,9 @@
 # Temp stuff
 temp/
 
+# Local environment (`.env.example` is versioned)
+.env
+
 # Python compiled files
 *.pyc
 

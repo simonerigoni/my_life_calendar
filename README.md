@@ -23,7 +23,15 @@ Have a look at the `data` folder and its [DATA.md](data/DATA.md) file.
 
 To set up a local environment and install all dependencies, run `uv sync` from the project folder.
 
-Local development works with no extra setup: `DEBUG` defaults to `True`, and a clearly insecure development secret is used only in that case. For anything other than local use, set:
+Copy `.env.example` to `.env` and adjust the values if you need to:
+
+```bash
+cp .env.example .env
+```
+
+Local development also works without a `.env` file: `DEBUG` defaults to `True`, and a clearly insecure development secret is used only in that case. Values already set in the process environment take precedence over `.env`.
+
+For anything other than local use, set:
 
 - `DJANGO_DEBUG` — `true` or `false` (default: `true`)
 - `DJANGO_SECRET_KEY` — required when `DJANGO_DEBUG` is `false`

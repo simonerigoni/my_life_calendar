@@ -17,8 +17,8 @@
 | my\_life\_calendar\_app/views.py            |       88 |       14 |     84% |
 | my\_life\_calendar\_project/\_\_init\_\_.py |        0 |        0 |    100% |
 | my\_life\_calendar\_project/asgi.py         |        4 |        4 |      0% |
-| my\_life\_calendar\_project/env.py          |       31 |        0 |    100% |
-| my\_life\_calendar\_project/settings.py     |       24 |        0 |    100% |
+| my\_life\_calendar\_project/env.py          |       35 |        0 |    100% |
+| my\_life\_calendar\_project/settings.py     |       25 |        0 |    100% |
 | my\_life\_calendar\_project/urls.py         |        3 |        0 |    100% |
 | my\_life\_calendar\_project/wsgi.py         |        4 |        4 |      0% |
-| **TOTAL**                                   |  **171** |   **22** | **87%** |
+| **TOTAL**                                   |  **176** |   **22** | **88%** |
