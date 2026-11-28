@@ -13,7 +13,7 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 import os
 from pathlib import Path
 
-from .env import env_bool, env_list, env_secret_key, load_env_file
+from .config import env_bool, env_list, env_secret_key, load_env_file
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 # BASE_DIR is the project root (the folder that contains manage.py).
@@ -35,6 +35,9 @@ load_env_file(BASE_DIR / ".env")
 DEBUG = env_bool("DJANGO_DEBUG", default=True)
 SECRET_KEY = env_secret_key(debug=DEBUG)
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", default=[])
+# Name of this deployment (local, production, ...). Defaults to local.
+# Independent of DEBUG; it is not used to change other settings.
+ENV = os.environ.get("ENV", "local")
 
 
 # Application definition

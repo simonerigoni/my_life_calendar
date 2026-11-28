@@ -33,6 +33,7 @@ Local development also works without a `.env` file: `DEBUG` defaults to `True`, 
 
 For anything other than local use, set:
 
+- `ENV` — environment name (default: `local`; does not change `DEBUG`)
 - `DJANGO_DEBUG` — `true` or `false` (default: `true`)
 - `DJANGO_SECRET_KEY` — required when `DJANGO_DEBUG` is `false`
 - `DJANGO_ALLOWED_HOSTS` — comma-separated hostnames (default: empty; fine for local `DEBUG`)

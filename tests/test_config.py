@@ -3,7 +3,7 @@ import os
 import pytest
 from django.core.exceptions import ImproperlyConfigured
 
-from my_life_calendar_project.env import env_bool, env_list, env_secret_key, load_env_file
+from my_life_calendar_project.config import env_bool, env_list, env_secret_key, load_env_file
 
 
 def test_env_bool_uses_default_when_unset():
@@ -82,3 +82,10 @@ def test_load_env_file_does_not_override_existing_vars(tmp_path, monkeypatch):
 
 def test_load_env_file_missing_is_ok(tmp_path):
     load_env_file(tmp_path / ".env")
+
+
+def test_django_env_setting_is_exposed():
+    from django.conf import settings as django_settings
+
+    expected = os.environ.get("ENV", "local")
+    assert django_settings.ENV == expected
