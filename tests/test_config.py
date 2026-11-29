@@ -100,9 +100,10 @@ def test_load_local_settings_does_not_override_existing_vars(tmp_path, monkeypat
     assert config.os.getenv("DJANGO_DEBUG") == "false"
 
 
-def test_load_local_settings_missing_file_is_ok(tmp_path, monkeypatch):
+def test_load_local_settings_missing_file_raises(tmp_path, monkeypatch):
     _patch_config_file(monkeypatch, tmp_path)
-    config._load_local_settings()
+    with pytest.raises(Exception, match=r"Error: \.env was not found in the project folder"):
+        config._load_local_settings()
 
 
 def test_django_env_setting_is_exposed():

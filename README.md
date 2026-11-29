@@ -29,7 +29,7 @@ Copy `.env.example` to `.env` and adjust the values if you need to:
 cp .env.example .env
 ```
 
-Settings are read in `my_life_calendar_project/config.py`. If `ENV` is already set in the process environment, `.env` is not loaded. Otherwise a project-root `.env` is loaded when present; values already set in the process environment still take precedence. A missing `.env` is fine: `ENV` defaults to `local`, `DEBUG` defaults to `True`, and a clearly insecure development secret is used only in that case.
+Settings are read in `my_life_calendar_project/config.py`. A project-root `.env` is required unless `ENV` is already set in the process environment (CI sets `ENV=github`). When `.env` is loaded, values already set in the process environment still take precedence.
 
 For anything other than local use, set:
 

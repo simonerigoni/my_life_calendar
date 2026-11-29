@@ -9,8 +9,8 @@ from django.core.exceptions import ImproperlyConfigured
 
 PROJECT_NAME = "my_life_calendar"
 
-# Used only when DEBUG is True and DJANGO_SECRET_KEY is unset, so local
-# `runserver` works with zero setup. Never used when DEBUG is False.
+# Used only when DEBUG is True and DJANGO_SECRET_KEY is unset.
+# Never used when DEBUG is False.
 DEV_SECRET_KEY = "django-insecure-dev-only-not-for-production"
 
 _TRUE_VALUES = {"1", "true", "yes", "on"}
@@ -26,11 +26,12 @@ def _load_local_settings():
     current_dir = os.path.dirname(os.path.abspath(__file__))
     env_path = os.path.join(current_dir, "../.env")
 
-    # A missing .env is fine: Django defaults below still work.
     if os.path.isfile(env_path):
         # Use the resolved path so this works regardless of cwd.
         # override=False: process environment wins over .env.
         load_dotenv(env_path, override=False)
+    else:
+        raise Exception("Error: .env was not found in the project folder")
 
 
 def _environ(environ: Mapping[str, str] | None) -> Mapping[str, str]:
