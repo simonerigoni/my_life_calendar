@@ -9,10 +9,6 @@ from django.core.exceptions import ImproperlyConfigured
 
 PROJECT_NAME = "my_life_calendar"
 
-# Used only when DEBUG is True and DJANGO_SECRET_KEY is unset.
-# Never used when DEBUG is False.
-DEV_SECRET_KEY = "django-insecure-dev-only-not-for-production"
-
 _TRUE_VALUES = {"1", "true", "yes", "on"}
 _FALSE_VALUES = {"0", "false", "no", "off"}
 
@@ -61,14 +57,12 @@ def _env_list(name: str, default: list[str], environ: Mapping[str, str] | None =
     return [item for item in (part.strip() for part in raw.split(",")) if item]
 
 
-def _secret_key(debug: bool, environ: Mapping[str, str] | None = None) -> str:
-    """Return DJANGO_SECRET_KEY, or a dev-only fallback when DEBUG is on."""
+def _secret_key(environ: Mapping[str, str] | None = None) -> str:
+    """Return DJANGO_SECRET_KEY, or raise if it is missing or blank."""
     raw = _environ(environ).get("DJANGO_SECRET_KEY")
     if raw is not None and raw.strip():
         return raw
-    if debug:
-        return DEV_SECRET_KEY
-    raise ImproperlyConfigured("DJANGO_SECRET_KEY is required when DEBUG is False")
+    raise ImproperlyConfigured("DJANGO_SECRET_KEY is required")
 
 
 if not os.getenv("ENV"):
@@ -76,7 +70,7 @@ if not os.getenv("ENV"):
 
 ENV = os.getenv("ENV", "local")
 DEBUG = _env_bool("DJANGO_DEBUG", default=True)
-SECRET_KEY = _secret_key(DEBUG)
+SECRET_KEY = _secret_key()
 ALLOWED_HOSTS = _env_list("DJANGO_ALLOWED_HOSTS", default=[])
 
 if __name__ == "__main__":
@@ -85,3 +79,4 @@ if __name__ == "__main__":
     print(f"{ENV = }")
     print(f"{DEBUG = }")
     print(f"{ALLOWED_HOSTS = }")
+    print(f"SECRET_KEY is set = {bool(SECRET_KEY)}")

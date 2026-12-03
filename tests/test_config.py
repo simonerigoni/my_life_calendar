@@ -55,19 +55,16 @@ def test_env_list_blank_value_is_empty():
 
 
 def test_secret_key_uses_environment_value():
-    assert _secret_key(debug=False, environ={"DJANGO_SECRET_KEY": "prod-secret"}) == "prod-secret"
+    assert _secret_key(environ={"DJANGO_SECRET_KEY": "prod-secret"}) == "prod-secret"
 
 
-def test_secret_key_falls_back_in_debug():
-    key = _secret_key(debug=True, environ={})
-    assert key.startswith("django-insecure-")
-
-
-def test_secret_key_required_when_debug_is_off():
-    with pytest.raises(ImproperlyConfigured, match="DJANGO_SECRET_KEY"):
-        _secret_key(debug=False, environ={})
-    with pytest.raises(ImproperlyConfigured, match="DJANGO_SECRET_KEY"):
-        _secret_key(debug=False, environ={"DJANGO_SECRET_KEY": "  "})
+def test_secret_key_required_when_missing_or_blank():
+    with pytest.raises(ImproperlyConfigured, match="DJANGO_SECRET_KEY is required"):
+        _secret_key(environ={})
+    with pytest.raises(ImproperlyConfigured, match="DJANGO_SECRET_KEY is required"):
+        _secret_key(environ={})
+    with pytest.raises(ImproperlyConfigured, match="DJANGO_SECRET_KEY is required"):
+        _secret_key(environ={"DJANGO_SECRET_KEY": "  "})
 
 
 def _patch_config_file(monkeypatch, tmp_path):
