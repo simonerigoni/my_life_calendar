@@ -62,8 +62,6 @@ def test_secret_key_required_when_missing_or_blank():
     with pytest.raises(ImproperlyConfigured, match="DJANGO_SECRET_KEY is required"):
         _secret_key(environ={})
     with pytest.raises(ImproperlyConfigured, match="DJANGO_SECRET_KEY is required"):
-        _secret_key(environ={})
-    with pytest.raises(ImproperlyConfigured, match="DJANGO_SECRET_KEY is required"):
         _secret_key(environ={"DJANGO_SECRET_KEY": "  "})
 
 
