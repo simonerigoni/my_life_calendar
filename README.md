@@ -23,6 +23,21 @@ Have a look at the `data` folder and its [DATA.md](data/DATA.md) file.
 
 To set up a local environment and install all dependencies, run `uv sync` from the project folder.
 
+Copy `.env.example` to `.env` and adjust the values if you need to:
+
+```bash
+cp .env.example .env
+```
+
+Settings are read in `my_life_calendar_project/config.py`. A project-root `.env` is required unless `ENV` is already set in the process environment (CI sets `ENV=github`). When `.env` is loaded, values already set in the process environment still take precedence. `DJANGO_SECRET_KEY` is always required: local development uses the dummy in `.env.example`, and CI passes a test-only dummy. There is no in-code fallback key.
+
+For anything other than local use, set:
+
+- `ENV` — environment name (default: `local`; does not change `DEBUG`)
+- `DJANGO_DEBUG` — `true` or `false` (default: `true`)
+- `DJANGO_SECRET_KEY` — required (see `.env.example` for a local dummy)
+- `DJANGO_ALLOWED_HOSTS` — comma-separated hostnames (default: empty; fine for local `DEBUG`)
+
 Then run the checks with:
 
 ```bash

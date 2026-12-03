@@ -3,6 +3,9 @@
 # Temp stuff
 temp/
 
+# Local settings
+.env
+
 # Python compiled files
 *.pyc
 
