@@ -10,10 +10,10 @@ When I have first saw the [my life calendar]( https://www.ekn.io/calendar/) I wa
 
 This project uses Python 3.15 and the most important packages are:
 
-* [Django](https://www.djangoproject.com/)
-* [Pandas](https://pandas.pydata.org/)
-* [Numpy](https://numpy.org/)
-* [openpyxl](https://openpyxl.readthedocs.io/en/stable/)
+- [Django](https://www.djangoproject.com/)
+- [Pandas](https://pandas.pydata.org/)
+- [Numpy](https://numpy.org/)
+- [openpyxl](https://openpyxl.readthedocs.io/en/stable/)
 
 ## Data
 
@@ -92,7 +92,7 @@ By clicking the **Download** button is possible to download the calendar in Exce
 
 In the [TODO.md](TODO.md) file you can find the list of tasks and ongoing activities.
 
-## Licensing and acknowledgements
+## Licensing and Acknowledgements
 
 Have a look at [LICENSE.md](LICENSE.md) and thanks to [Erik K. Nyquist]( https://www.ekn.io/calendar/) for the ispiration.
 
