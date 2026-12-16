@@ -15,7 +15,7 @@ From the root of the repository, after `uv sync`:
 
 - `tests/test_config.py`: the fixed constants, the boolean and list environment settings, the secret key from the environment and the error when it is missing, loading the local settings from `.env` without overriding existing variables, the error when the file is missing, the Django setting, and the printed constants.
 
-`tests/test_config.py` also has an `if __name__ == "__main__":` block, which is tested too.
+`my_life_calendar_project/config.py` also has an `if __name__ == "__main__":` block, which is tested too.
 
 ## Fixtures
 
